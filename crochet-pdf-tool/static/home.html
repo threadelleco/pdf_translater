@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Crochet PDF Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/studio.css">
+<style>
+body{background:#faf9fe}
+header{background:var(--grad);color:#fff;padding:18px 40px 120px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.08)}
+header:before{content:"";position:absolute;left:30%;bottom:-160px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
+.top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.hero{text-align:center;margin-top:46px;position:relative;z-index:1}
+.hero h1{font-size:40px;margin:0 0 10px;letter-spacing:-.8px}
+.hero p{margin:0;opacity:.9;font-size:17px}
+main{max-width:1100px;margin:-80px auto 60px;padding:0 24px;position:relative;z-index:2}
+.drop{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:42px;text-align:center;border:2px dashed #d9cff7;transition:.2s}
+.drop.over{border-color:var(--brand);background:#f7f3ff;transform:scale(1.01)}
+.drop .big{width:64px;height:64px;border-radius:18px;background:#f1ebff;color:var(--brand);display:grid;place-items:center;margin:0 auto 14px}
+.drop .big svg{width:30px;height:30px}
+.drop h2{margin:0 0 6px;font-size:22px}
+.drop p{color:var(--muted);margin:0 0 20px}
+.drop .btn{height:46px;padding:0 26px;font-size:15px}
+.feat{display:flex;gap:18px;justify-content:center;margin-top:22px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.feat span{display:flex;align-items:center;gap:6px}
+.feat svg{width:16px;height:16px;color:var(--ok)}
+h3.sec{margin:44px 4px 16px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:.18s;position:relative}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(60,30,120,.16)}
+.card .th{height:240px;background:#f2f0f8 center/cover no-repeat;border-bottom:1px solid var(--line)}
+.card .meta{padding:12px 14px}
+.card .nm{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.card .del{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.95);display:none;place-items:center;color:#b91c1c;box-shadow:var(--shadow)}
+.card:hover .del{display:grid}
+.empty{color:var(--muted);text-align:center;padding:30px;background:#fff;border-radius:16px;border:1px solid var(--line)}
+#busy{position:fixed;inset:0;background:rgba(255,255,255,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:50;font-weight:600}
+#busy.show{display:flex}
+#busy small{font-weight:400;color:var(--muted)}
+</style></head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="/"><span class="mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#a855f7"/><path d="M5 9c4 1 9 1 14 0M4 13c5 2 11 2 16 0M8 4c-1 5 0 12 4 17M15 3.6c1 5 1 11-1 17" stroke="#fff" stroke-width="1.4" fill="none"/></svg></span>Crochet PDF Studio</a>
+  </div>
+  <div class="hero"><h1>Edit your crochet patterns, beautifully.</h1>
+    <p>Click any text to change it. Drag, resize or swap any picture. Export a print-ready PDF.</p></div>
+</header>
+<main>
+  <div class="drop" id="drop">
+    <div class="big"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></div>
+    <h2>Open a pattern PDF</h2>
+    <p>Drop your PDF here, or choose it from your computer.</p>
+    <button class="btn btn-primary" id="pick"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Choose PDF</button>
+    <input type="file" id="file" accept=".pdf,application/pdf" hidden>
+    <div class="feat">
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Every text box editable</span>
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>é ñ ü ß à work in every font</span>
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Bold, colours and links kept</span>
+      <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Long text wraps by itself</span>
+    </div>
+  </div>
+  <h3 class="sec">Your designs</h3>
+  <div id="list" class="grid"></div>
+</main>
+<div id="busy"><div class="spinner"></div><div id="busyText">Opening your pattern…</div><small>Big PDFs with many photos can take up to a minute.</small></div>
+<div class="modal-bg" id="confirm"><div class="modal"><h3>Delete this design?</h3><p>Only the editing copy is deleted. Your original PDF file on your computer is not touched.</p>
+<div class="row"><button class="btn btn-light" id="no">Cancel</button><button class="btn btn-danger" id="yes">Delete</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3500)}
+function ago(t){const s=(Date.now()/1000-t);if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';return new Date(t*1000).toLocaleDateString()}
+async function load(){
+  const r=await fetch('/api/projects');const items=await r.json();const l=$('#list');l.innerHTML='';
+  if(!items.length){l.outerHTML='<div id="list" class="empty">Your edited patterns will show here.</div>';return}
+  for(const p of items){const c=document.createElement('div');c.className='card';
+    c.innerHTML=`<div class="th" style="background-image:url('${p.cover}')"></div><div class="meta"><div class="nm"></div><div class="sub">${p.pages} page${p.pages>1?'s':''} · edited ${ago(p.updated)}</div></div><button class="del" title="Delete"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>`;
+    c.querySelector('.nm').textContent=p.name;
+    c.onclick=()=>location.href='/edit/'+p.id;
+    c.querySelector('.del').onclick=e=>{e.stopPropagation();ask(p.id)};
+    l.appendChild(c)}
+}
+function ask(id){$('#confirm').classList.add('show');$('#no').onclick=()=>$('#confirm').classList.remove('show');
+  $('#yes').onclick=async()=>{await fetch('/api/project/'+id,{method:'DELETE'});$('#confirm').classList.remove('show');load()}}
+async function open(f){
+  if(!f)return; if(!/\.pdf$/i.test(f.name)){toast('Please choose a PDF file.');return}
+  $('#busy').classList.add('show');$('#busyText').textContent='Opening “'+f.name+'”…';
+  const fd=new FormData();fd.append('file',f);
+  try{const r=await fetch('/api/open',{method:'POST',body:fd});const j=await r.json();
+    if(!r.ok)throw new Error(j.error||'Could not open');location.href='/edit/'+j.id}
+  catch(e){$('#busy').classList.remove('show');toast(e.message)}
+}
+$('#pick').onclick=()=>$('#file').click();$('#file').onchange=e=>open(e.target.files[0]);
+const d=$('#drop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('over')}));
+['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('over')}));
+d.addEventListener('drop',e=>open(e.dataTransfer.files[0]));
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();if(e.target.closest('#drop'))return;open(e.dataTransfer.files[0])});
+load();
+</script>
+</body></html>

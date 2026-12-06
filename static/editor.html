@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-keep-ltr><head><meta charset="utf-8"><title>Crochet PDF Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/studio.css">
+<link rel="stylesheet" href="/static/editor.css">
+<script src="/static/i18n.js"></script>
+<style id="fontfaces"></style>
+</head>
+<body>
+<!-- ======================= top bar ======================= -->
+<div id="topbar">
+  <a class="logo" href="/" data-i18n-title="home"><span class="mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#a855f7"/><path d="M5 9c4 1 9 1 14 0M4 13c5 2 11 2 16 0M8 4c-1 5 0 12 4 17M15 3.6c1 5 1 11-1 17" stroke="#fff" stroke-width="1.4" fill="none"/></svg></span></a>
+  <button class="tb" id="home" data-i18n-title="ed_designs"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg><span data-i18n="ed_designs">All designs</span></button>
+  <span class="sep"></span>
+  <button class="tb icon" id="undo" data-i18n-title="undo"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+  <button class="tb icon" id="redo" data-i18n-title="redo"><svg class="i" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+  <span id="saved"><svg class="i" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/><path d="m9 13 2 2 4-4"/></svg><span data-i18n="saved">Saved</span></span>
+  <div class="grow"></div>
+  <input id="title" spellcheck="false" data-i18n-title="rename">
+  <div class="grow"></div>
+  <button class="tb" id="resetBtn" data-i18n-title="reset_tip"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="reset">Start over</span></button>
+  <button class="btn btn-primary" id="export"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="export">Export PDF</span></button>
+</div>
+
+<div id="main">
+  <!-- ======================= left rail + panel ======================= -->
+  <nav id="rail">
+    <button data-tab="pages" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="16" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/></svg><span data-i18n="tab_pages">Pages</span></button>
+    <button data-tab="text"><svg class="i" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span data-i18n="tab_text">Text</span></button>
+    <button data-tab="photos"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span data-i18n="tab_pics">Pictures</span></button>
+    <button data-tab="help"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg><span data-i18n="tab_help">Help</span></button>
+  </nav>
+  <aside id="panel">
+    <section data-tab="pages" class="on">
+      <h4 data-i18n="tab_pages">Pages</h4>
+      <div id="thumbs"></div>
+      <button class="btn btn-light wide" id="addPage"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="add_page">Add blank page</span></button>
+    </section>
+    <section data-tab="text">
+      <h4 data-i18n="add_text">Add text</h4>
+      <button class="addtext h1" data-preset="h1" data-i18n="add_h1">Add a heading</button>
+      <button class="addtext h2" data-preset="h2" data-i18n="add_h2">Add a subheading</button>
+      <button class="addtext body" data-preset="body" data-i18n="add_body">Add a little bit of body text</button>
+      <h4 data-i18n="snippets">Crochet snippets</h4>
+      <button class="snip" data-preset="row">Row 1: 6 SC in MR (6)</button>
+      <button class="snip" data-preset="materials">Materials: yarn, 3 mm hook, safety eyes, stuffing, needle</button>
+      <button class="snip" data-preset="note">Note: stuff firmly as you go.</button>
+      <button class="snip" data-preset="copyright">© Pattern by Threadelle. Please do not share or resell this pattern.</button>
+      <h4 data-i18n="font_set">Font set</h4>
+      <div id="fontShow"></div>
+    </section>
+    <section data-tab="photos">
+      <h4 data-i18n="your_pics">Your pictures</h4>
+      <button class="btn btn-primary wide" id="uploadBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span data-i18n="upload_pic">Upload a picture</span></button>
+      <p class="hint" data-i18n="pic_hint"></p>
+      <div id="uploads" class="pics"></div>
+      <h4 data-i18n="doc_pics">Pictures in this pattern</h4>
+      <div id="docpics" class="pics"></div>
+    </section>
+    <section data-tab="help">
+      <h4 data-i18n="how">How to use</h4>
+      <ul class="help">
+        <li data-i18n-html="help1"></li>
+        <li data-i18n-html="help2"></li>
+        <li data-i18n-html="help3"></li>
+        <li data-i18n-html="help4"></li>
+        <li data-i18n-html="help5"></li>
+        <li data-i18n-html="help6"></li>
+      </ul>
+      <h4 data-i18n="keyboard">Keyboard</h4>
+      <table class="keys">
+        <tr><td>Ctrl + Z / Ctrl + Y</td><td data-i18n="k_undo"></td></tr>
+        <tr><td>Delete</td><td data-i18n="k_del"></td></tr>
+        <tr><td>Ctrl + D</td><td data-i18n="k_dup"></td></tr>
+        <tr><td>Arrows (+ Shift)</td><td data-i18n="k_nudge"></td></tr>
+        <tr><td>Ctrl + B / Ctrl + U</td><td data-i18n="k_bu"></td></tr>
+        <tr><td>Ctrl + + / − / 0</td><td data-i18n="k_zoom"></td></tr>
+        <tr><td>Esc</td><td data-i18n="k_esc"></td></tr>
+      </table>
+    </section>
+  </aside>
+
+  <!-- ======================= workspace ======================= -->
+  <div id="work">
+    <div id="ctx">
+      <div class="ctx-group" id="ctxText">
+        <div class="dd" id="fontDD"><button class="ctl fontbtn" id="fontBtn"><span id="fontName">Mali</span><svg class="i sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="pop" id="fontPop"><input id="fontSearch" data-i18n-ph="search_fonts"><div id="fontList"></div></div></div>
+        <div class="size"><button class="ctl icon" id="sizeDown" data-i18n-title="smaller"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><input id="sizeIn" inputmode="decimal"><button class="ctl icon" id="sizeUp" data-i18n-title="bigger"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <span class="vsep"></span>
+        <div class="dd"><button class="ctl icon colorbtn" id="colorBtn" data-i18n-title="color"><span class="A">A</span><span class="bar" id="colorBar"></span></button>
+          <div class="pop colors" id="colorPop"></div></div>
+        <button class="ctl icon" id="boldBtn" data-i18n-title="bold"><b style="font-size:16px">B</b></button>
+        <button class="ctl icon" id="ulBtn" data-i18n-title="underline"><u style="font-size:16px">U</u></button>
+        <span class="vsep"></span>
+        <button class="ctl icon" id="alignBtn" data-i18n-title="align"><svg class="i" viewBox="0 0 24 24" id="alignIcon"></svg></button>
+        <div class="dd"><button class="ctl icon" id="lhBtn" data-i18n-title="spacing"><svg class="i" viewBox="0 0 24 24"><path d="M11 6h10M11 12h10M11 18h10M4 8l2-3 2 3M4 16l2 3 2-3M6 5v14"/></svg></button>
+          <div class="pop sliderpop" id="lhPop"><label><span data-i18n="line_spacing">Line spacing</span> <span id="lhVal"></span></label><input type="range" id="lhRange" min="0.8" max="2.4" step="0.05"></div></div>
+        <button class="ctl" id="caseBtn" data-i18n-title="case">aA</button>
+      </div>
+      <div class="ctx-group" id="ctxImage">
+        <button class="ctl" id="replaceBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg><span data-i18n="replace">Replace</span></button>
+        <button class="ctl" id="ratioBtn" data-i18n-title="true_shape_tip"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M9 6v12"/></svg><span data-i18n="true_shape">True shape</span></button>
+      </div>
+      <div class="ctx-group" id="ctxNone"><span class="ctxhint" data-i18n="ctx_hint"></span></div>
+      <div class="grow"></div>
+      <div class="ctx-group" id="ctxCommon">
+        <button class="ctl icon" id="backBtn" data-i18n-title="back"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg></button>
+        <button class="ctl icon" id="fwdBtn" data-i18n-title="fwd"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="11" rx="2" fill="currentColor" fill-opacity=".15"/><path d="M15 9h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-3"/></svg></button>
+        <button class="ctl icon" id="dupBtn" data-i18n-title="dup"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+        <button class="ctl icon danger" id="delBtn" data-i18n-title="delsel"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></button>
+      </div>
+    </div>
+    <div id="scroller"><div id="pages"></div></div>
+    <div id="bottombar">
+      <span id="pageInfo"></span>
+      <div class="grow"></div>
+      <button class="zb" id="zoomOut" data-i18n-title="zoom_out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <input type="range" id="zoomRange" min="25" max="300" step="5">
+      <button class="zb" id="zoomIn" data-i18n-title="zoom_in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="zb pct" id="zoomPct" data-i18n-title="fit">100%</button>
+      <button class="zb" id="zoomFit" data-i18n-title="fit"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div id="menu" class="menu"></div>
+<input type="file" id="imgFile" accept="image/*" hidden>
+<div class="modal-bg" id="exportModal"><div class="modal" id="exportBox"></div></div>
+<div class="modal-bg" id="confirmModal"><div class="modal"><h3 id="cTitle"></h3><p id="cText"></p><div class="row"><button class="btn btn-light" id="cNo" data-i18n="cancel">Cancel</button><button class="btn btn-danger" id="cYes" data-i18n="ok">OK</button></div></div></div>
+<div id="loading"><div class="spinner"></div><div data-i18n="loading">Loading your design…</div></div>
+<div class="toast" id="toast"></div>
+<script src="/static/editor.js"></script>
+</body></html>

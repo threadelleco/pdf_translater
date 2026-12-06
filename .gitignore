@@ -1,0 +1,23 @@
+# Python
+.venv*/
+venv/
+__pycache__/
+*.pyc
+
+# user data and outputs (never commit)
+data/
+work/
+out/
+translations/
+*.pdf
+*.zip
+
+# secrets
+.env
+.env.*
+api_key.txt
+config.json
+*.pem
+*.key
+id_rsa*
+id_ed25519*

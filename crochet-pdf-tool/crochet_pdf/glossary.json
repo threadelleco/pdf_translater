@@ -1,0 +1,25 @@
+{
+ "_note": "US crochet terms -> target abbreviation. Used by the rule engine (exact) and sent to the AI provider (as a must-use list). Have a native crocheter check each language before selling.",
+ "terms": {
+  "SC":     {"fr": "ms",     "es": "pb",     "de": "fM",    "it": "mb",     "_en": "single crochet"},
+  "INC":    {"fr": "aug",    "es": "aum",    "de": "zun",   "it": "aum",    "_en": "increase"},
+  "DEC":    {"fr": "dim",    "es": "dism",   "de": "abn",   "it": "dim",    "_en": "decrease"},
+  "MR":     {"fr": "CM",     "es": "AM",     "de": "MR",    "it": "AM",     "_en": "magic ring"},
+  "CH":     {"fr": "ml",     "es": "cad",    "de": "Lm",    "it": "cat",    "_en": "chain"},
+  "SLST":   {"fr": "mc",     "es": "pd",     "de": "Km",    "it": "mbss",   "_en": "slip stitch"},
+  "DC":     {"fr": "B",      "es": "pa",     "de": "Stb",   "it": "ma",     "_en": "double crochet"},
+  "HDC":    {"fr": "dB",     "es": "pma",    "de": "hStb",  "it": "mma",    "_en": "half double crochet"},
+  "DC-INC": {"fr": "aug-B",  "es": "aum-pa", "de": "Stb-zun","it": "aum-ma","_en": "2 double crochet in one stitch"},
+  "FLO":    {"fr": "BAV",    "es": "HD",     "de": "nvM",   "it": "AA",     "_en": "front loop only"},
+  "BLO":    {"fr": "BAR",    "es": "HT",     "de": "nhM",   "it": "AP",     "_en": "back loop only"},
+  "ST":     {"fr": "m",      "es": "p",      "de": "M",     "it": "p",      "_en": "stitch"},
+  "ROW":    {"fr": "Rg",     "es": "V",      "de": "R",     "it": "G",      "_en": "row / round"}
+ },
+ "words": {
+  "times": {"fr": "fois", "es": "veces", "de": "Mal", "it": "volte"},
+  "in":    {"fr": "dans",  "es": "en",    "de": "in",  "it": "in"},
+  "an":    {"fr": "un",    "es": "un",    "de": "einen","it": "un"},
+  "turn":  {"fr": "tourner","es": "girar","de": "wenden","it": "girare"},
+  "to the end": {"fr": "jusqu'à la fin", "es": "hasta el final", "de": "bis zum Ende", "it": "fino alla fine"}
+ }
+}

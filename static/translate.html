@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Crochet PDF Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/studio.css">
+<script src="/static/i18n.js"></script>
+<style>
+body{background:#faf9fe}
+header{background:var(--grad);color:#fff;padding:18px 32px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero{text-align:center;margin-top:36px}
+.hero h1{font-size:34px;margin:0 0 10px}
+.hero p{margin:0 auto;opacity:.92;font-size:16px;max-width:640px}
+main{max-width:860px;margin:-62px auto 60px;padding:0 20px;position:relative}
+.panel{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:28px 30px;margin-bottom:22px}
+.step{display:flex;gap:14px;align-items:flex-start;margin-bottom:26px}
+.step:last-child{margin-bottom:0}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:#f1ebff;color:var(--brand);font-weight:800;display:grid;place-items:center}
+.step .body{flex:1;min-width:0}
+.step h2{margin:4px 0 12px;font-size:18px}
+.drop{border:2px dashed #d9cff7;border-radius:16px;padding:22px;text-align:center;cursor:pointer;transition:.2s;color:var(--muted)}
+.drop.over{border-color:var(--brand);background:#f7f3ff}
+.drop.has{border-style:solid;border-color:#c4b5fd;background:#faf8ff;color:var(--ink);font-weight:600}
+.srcrow{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;color:var(--muted)}
+.srcrow select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-weight:600}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.langs{grid-template-columns:repeat(2,1fr)}}
+.lang{border:2px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;user-select:none;transition:.15s;position:relative}
+.lang .code{font-size:20px;font-weight:800;color:#c4b5fd}
+.lang .nm{font-weight:700;margin-top:2px}
+.lang .nat{font-size:12px;color:var(--muted)}
+.lang.on{border-color:var(--brand);background:#f7f3ff}
+.lang.on .code{color:var(--brand)}
+.lang.on:after{content:"✓";position:absolute;top:6px;inset-inline-end:9px;color:var(--brand);font-weight:800}
+.lang.off{opacity:.5;cursor:not-allowed}
+.lang .need{font-size:11px;background:#fef3c7;color:#92400e;border-radius:20px;padding:1px 8px;display:inline-block;margin-top:4px}
+.lang.hidden{display:none}
+.go{height:52px;padding:0 34px;font-size:17px}
+.go[disabled]{opacity:.5;pointer-events:none}
+.hint{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6}
+.msg{border-radius:14px;padding:14px 18px;margin-top:14px;font-size:14px;line-height:1.6;display:none}
+.msg.show{display:block}
+.msg.bad{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.msg.info{background:#f5f3ff;color:#4c1d95;border:1px solid #ddd6fe}
+.msg.good{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.res h3{margin:0 0 4px;font-size:18px}
+.res .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row .lc{min-width:44px;height:44px;padding:0 6px;border-radius:12px;background:#f1ebff;color:var(--brand);font-weight:800;display:grid;place-items:center;flex:none;font-size:13px}
+.row .info{flex:1;min-width:180px}
+.row .t{font-weight:700}
+.row .s{font-size:13px;color:var(--muted);margin-top:2px}
+.row .acts{display:flex;gap:8px;flex-wrap:wrap}
+.mini{width:18px;height:18px;border-width:3px;display:inline-block;vertical-align:middle}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;margin-inline-start:6px;font-weight:600}
+.badge.ok{background:#d1fae5;color:#065f46}
+.badge.warn{background:#fef3c7;color:#92400e}
+.past .nm{font-weight:700}
+details{margin-top:8px;font-size:13px;color:var(--muted)}
+details li{margin:3px 0}
+.engine{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:10px;padding:0 12px;height:36px;font-weight:700;font-size:13px}
+/* settings */
+.modal{max-height:92vh;overflow:auto;width:min(560px,94vw)}
+.sec{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.sec h4{margin:0 0 6px;font-size:16px}
+.sec .small{color:var(--muted);font-size:13px;margin:0 0 10px;line-height:1.6}
+.toggle{display:flex;gap:8px;flex-wrap:wrap}
+.toggle button{border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600}
+.toggle button.on{border-color:var(--brand);background:#f7f3ff;color:var(--brand)}
+.box{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:14px}
+.keybox{font-family:Consolas,monospace;direction:ltr}
+ol.how{margin:0 0 12px;padding-inline-start:20px;color:var(--muted);font-size:13px;line-height:1.8}
+ol.how a{color:var(--brand)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.daysrow{display:flex;align-items:center;gap:10px}
+.daysrow input{width:90px}
+.pwgrid{display:grid;gap:8px}
+</style></head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="/"><span class="mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#a855f7"/><path d="M5 9c4 1 9 1 14 0M4 13c5 2 11 2 16 0M8 4c-1 5 0 12 4 17M15 3.6c1 5 1 11-1 17" stroke="#fff" stroke-width="1.4" fill="none"/></svg></span><span data-i18n="app">Crochet PDF Studio</span></a>
+    <div class="userbar">
+      <span class="engine" id="engine"></span>
+      <a class="btn btn-ghost" href="/" data-i18n="home">Home</a>
+      <button class="btn btn-ghost" id="openSettings" data-i18n="settings">Settings</button>
+      <span data-langpick></span>
+      <a class="btn btn-ghost" href="/logout" data-i18n="logout">Log out</a>
+    </div>
+  </div>
+  <div class="hero"><h1 data-i18n="tr_h1">Translate a pattern PDF</h1><p data-i18n="tr_sub"></p></div>
+</header>
+<main>
+  <div class="panel">
+    <div class="step"><div class="num">1</div><div class="body">
+      <h2 data-i18n="tr_s1">Choose your pattern PDF</h2>
+      <div class="drop" id="drop" data-i18n="tr_drop"></div>
+      <input type="file" id="file" accept=".pdf,application/pdf" hidden>
+      <div class="srcrow"><span data-i18n="tr_src"></span><select id="src"></select></div>
+    </div></div>
+    <div class="step"><div class="num">2</div><div class="body">
+      <h2 data-i18n="tr_s2">Tick the languages</h2>
+      <div class="langs" id="langs"></div>
+    </div></div>
+    <div class="step"><div class="num">3</div><div class="body">
+      <button class="btn btn-primary go" id="go" disabled><svg class="i" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span data-i18n="tr_go">Translate</span></button>
+      <div class="hint" id="engineHint"></div>
+      <div class="msg" id="msg"></div>
+    </div></div>
+  </div>
+
+  <div class="panel res" id="res" style="display:none">
+    <h3 id="resTitle"></h3>
+    <div class="sub" id="resSub"></div>
+    <div id="rows"></div>
+    <details><summary data-i18n="check_t"></summary><ul>
+      <li data-i18n="check1"></li><li data-i18n="check2"></li><li data-i18n="check3"></li><li data-i18n="check4"></li>
+    </ul></details>
+  </div>
+
+  <div class="panel past" id="pastBox" style="display:none">
+    <h3 style="margin:0 0 6px;font-size:18px" data-i18n="past"></h3>
+    <div id="past"></div>
+  </div>
+</main>
+
+<div class="modal-bg" id="settings"><div class="modal">
+  <h3 data-i18n="settings">Settings</h3>
+  <div class="small" id="freeState" style="font-size:13px"></div>
+
+  <div class="sec">
+    <h4 data-i18n="set_ai"></h4>
+    <p class="small" data-i18n="set_ai_sub"></p>
+    <div class="toggle" id="aiToggle">
+      <button data-v="0" data-i18n="ai_off"></button><button data-v="1" data-i18n="ai_on"></button>
+    </div>
+    <div style="margin-top:12px">
+      <div class="small" style="margin-bottom:6px;font-weight:700" data-i18n="set_model"></div>
+      <div class="toggle" id="modelToggle">
+        <button data-v="cheap" data-i18n="model_cheap"></button><button data-v="best" data-i18n="model_best"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h4 data-i18n="set_key"></h4>
+    <ol class="how">
+      <li><span data-i18n="key1"></span> <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a></li>
+      <li data-i18n="key2"></li><li data-i18n="key3"></li>
+    </ol>
+    <input class="box keybox" id="keyIn" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+    <div class="hint" id="keyNow"></div>
+    <div class="btns">
+      <button class="btn btn-primary" id="keySave" data-i18n="key_save"></button>
+      <button class="btn btn-light" id="keyTest" data-i18n="key_test"></button>
+      <button class="btn btn-light" id="keyDel" data-i18n="key_del"></button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h4 data-i18n="set_keep"></h4>
+    <div class="daysrow"><input class="box" type="number" min="1" max="365" id="keepIn"><span data-i18n="days"></span>
+      <button class="btn btn-light" id="keepSave" data-i18n="save"></button></div>
+  </div>
+
+  <div class="sec">
+    <h4 data-i18n="set_pw"></h4>
+    <div class="pwgrid">
+      <input class="box" type="password" id="pwOld" data-i18n-ph="pw_old" autocomplete="current-password">
+      <input class="box" type="password" id="pwNew" data-i18n-ph="pw_new" autocomplete="new-password">
+    </div>
+    <div class="btns"><button class="btn btn-light" id="pwSave" data-i18n="pw_btn"></button></div>
+  </div>
+
+  <div class="msg" id="setMsg"></div>
+  <div class="row" style="border:0;justify-content:flex-end;padding-bottom:0">
+    <button class="btn btn-light" id="setClose" data-i18n="close">Close</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+const NATIVE = {en: "English", fr: "Français", es: "Español", de: "Deutsch", it: "Italiano", urr: "Roman Urdu"};
+const CODE = {en: "EN", fr: "FR", es: "ES", de: "DE", it: "IT", urr: "UR"};
+const ORDER = ["en", "urr", "fr", "es", "de", "it"];
+let file = null, S = {}, poll = null, picked = new Set(["fr", "es", "de", "it"]);
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),3500)}
+function msg(el, cls, html){el.className="msg show "+cls;el.innerHTML=html}
+function hide(el){el.className="msg"}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const LN = l => T("L_" + l);
+async function api(url, opt){
+  const r = await fetch(url, opt);
+  if (r.status === 401) { location.href = "/login"; throw new Error("login"); }
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  return {ok: r.ok, j};
+}
+const post = (url, body) => api(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+const aiActive = () => S.ai_on && S.has_key;
+
+// ---- languages
+function buildSource(){
+  const s = $("#src"); s.innerHTML = "";
+  for (const l of ["en","fr","es","de","it"]) { const o = document.createElement("option"); o.value = l; o.textContent = LN(l); s.appendChild(o); }
+  s.onchange = () => { picked.delete(s.value); drawLangs(); };
+}
+function drawLangs(){
+  const src = $("#src").value, box = $("#langs"); box.innerHTML = "";
+  for (const l of ORDER) {
+    if (l === src) continue;
+    const needAI = l === "urr" && !aiActive();
+    if (needAI) picked.delete(l);
+    const d = document.createElement("div");
+    d.className = "lang" + (picked.has(l) ? " on" : "") + (needAI ? " off" : "");
+    d.innerHTML = `<div class="code">${CODE[l]}</div><div class="nm">${esc(LN(l))}</div><div class="nat">${NATIVE[l]}</div>` +
+      (needAI ? `<div class="need">${esc(T("ai_only"))}</div>` : "");
+    d.onclick = () => {
+      if (needAI) { toast(T("tr_need_ai")); return; }
+      picked.has(l) ? picked.delete(l) : picked.add(l); drawLangs();
+    };
+    box.appendChild(d);
+  }
+  ready();
+}
+function langs(){ const src = $("#src").value; return ORDER.filter(l => picked.has(l) && l !== src); }
+function ready(){ $("#go").disabled = !(file && langs().length); }
+
+// ---- step 1
+const drop = $("#drop");
+drop.onclick = () => $("#file").click();
+$("#file").onchange = e => setFile(e.target.files[0]);
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); setFile(e.dataTransfer.files[0]); };
+function setFile(f){
+  if (!f) return;
+  if (!f.name.toLowerCase().endsWith(".pdf")) { toast(T("e_notpdf")); return; }
+  file = f; drop.classList.add("has"); drop.textContent = "📄 " + f.name + "   " + T("tr_change"); ready();
+}
+
+// ---- settings
+async function loadSettings(){
+  S = (await api("/api/settings")).j;
+  $("#engine").textContent = aiActive() ? "✦ " + T("engine_ai") : "● " + T("engine_free");
+  $("#engineHint").textContent = aiActive() ? T("tr_ai") : T("tr_free");
+  $("#keyNow").textContent = S.key ? T("key_saved", {k: S.key}) : T("key_none");
+  $("#keyDel").style.display = S.key ? "" : "none";
+  document.querySelectorAll("#aiToggle button").forEach(b => b.classList.toggle("on", (b.dataset.v === "1") === !!S.ai_on));
+  document.querySelectorAll("#modelToggle button").forEach(b => b.classList.toggle("on", b.dataset.v === S.ai_model));
+  $("#keepIn").value = S.keep_days;
+  const fr = S.free || {};
+  $("#freeState").textContent = S.test_mode ? "Test mode" : (fr.installed && !(fr.missing || []).length) ? "✓ " + T("free_ok") : "⚠ " + T("free_no");
+  drawLangs();
+}
+function openSettings(){ hide($("#setMsg")); $("#keyIn").value = ""; $("#settings").classList.add("show"); }
+$("#openSettings").onclick = openSettings;
+$("#setClose").onclick = () => $("#settings").classList.remove("show");
+$("#aiToggle").onclick = async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const on = b.dataset.v === "1";
+  if (on && !S.has_key) { msg($("#setMsg"), "bad", esc(T("key_first"))); return; }
+  await post("/api/settings", {ai_on: on}); await loadSettings(); msg($("#setMsg"), "good", esc(T("saved")));
+};
+$("#modelToggle").onclick = async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  await post("/api/settings", {ai_model: b.dataset.v}); await loadSettings(); msg($("#setMsg"), "good", esc(T("saved")));
+};
+$("#keySave").onclick = async () => {
+  const k = $("#keyIn").value.trim();
+  if (!k) { msg($("#setMsg"), "bad", esc(T("key_paste"))); return; }
+  const {ok, j} = await post("/api/settings", {key: k});
+  if (!ok) { msg($("#setMsg"), "bad", esc(I18N.err(j))); return; }
+  $("#keyIn").value = ""; await loadSettings(); msg($("#setMsg"), "info", esc(T("key_checking"))); testKey();
+};
+$("#keyDel").onclick = async () => { await post("/api/settings", {key: ""}); await loadSettings(); msg($("#setMsg"), "info", esc(T("key_removed"))); };
+async function testKey(){
+  const {j} = await post("/api/settings/test");
+  if (j.ok) msg($("#setMsg"), "good", esc(T("key_works")));
+  else msg($("#setMsg"), "bad", esc(I18N.err(j)));
+}
+$("#keyTest").onclick = () => { msg($("#setMsg"), "info", esc(T("key_checking"))); testKey(); };
+$("#keepSave").onclick = async () => { await post("/api/settings", {keep_days: +$("#keepIn").value}); await loadSettings(); msg($("#setMsg"), "good", esc(T("saved"))); };
+$("#pwSave").onclick = async () => {
+  const {ok, j} = await post("/api/password", {old: $("#pwOld").value, new: $("#pwNew").value});
+  if (ok) { $("#pwOld").value = $("#pwNew").value = ""; msg($("#setMsg"), "good", esc(T("pw_done"))); }
+  else msg($("#setMsg"), "bad", esc(I18N.err(j)));
+};
+
+// ---- step 3
+$("#go").onclick = async () => {
+  hide($("#msg"));
+  $("#go").disabled = true;
+  const fd = new FormData(); fd.append("file", file); fd.append("langs", langs().join(",")); fd.append("source", $("#src").value);
+  let r;
+  try { r = await api("/api/tr/translate", {method: "POST", body: fd}); }
+  catch (e) { msg($("#msg"), "bad", esc(T("e_offline"))); ready(); return; }
+  if (!r.ok) {
+    msg($("#msg"), "bad", esc(I18N.err(r.j)));
+    if (r.j.code === "need_ai") msg($("#msg"), "bad", esc(T("tr_need_ai")) + ` <a href="#" id="k2">${esc(T("settings"))}</a>`);
+    const k = $("#k2"); if (k) k.onclick = e => { e.preventDefault(); openSettings(); };
+    ready(); return;
+  }
+  watch(r.j.id);
+};
+
+function stepText(job){
+  if (job.step === "reading") return T("st_reading");
+  if (job.step === "translating") return T("st_translating", {lang: LN(job.step_lang)});
+  if (job.step === "making") return T("st_making");
+  if (job.state === "waiting") return T("st_waiting");
+  return "";
+}
+
+function watch(id){
+  clearInterval(poll);
+  $("#res").style.display = "";
+  const tick = async () => {
+    let job;
+    try { job = (await api("/api/tr/job/" + id)).j; } catch (e) { return; }
+    show(job);
+    if (job.state === "done" || job.state === "error") { clearInterval(poll); ready(); loadPast(); }
+  };
+  tick(); poll = setInterval(tick, 2000);
+  $("#res").scrollIntoView({behavior: "smooth"});
+}
+
+function show(job){
+  const done = job.state === "done", err = job.state === "error";
+  $("#resTitle").textContent = T(done ? "tr_ready" : err ? "tr_stopped" : "tr_working", {name: job.name});
+  $("#resSub").textContent = done ? T("tr_ready_sub") : err ? "" : stepText(job);
+  let h = "";
+  if (err) {
+    const m = I18N.err({code: job.error_code, error: job.error});
+    const k = ["badkey", "nocredit", "need_ai", "free_lang"].includes(job.error_code) ? ` <a href="#" class="okey">${esc(T("settings"))}</a>` : "";
+    h += `<div class="msg show bad" style="margin:0 0 10px">${esc(m)}${k}</div>`;
+  }
+  for (const l of job.langs) {
+    const L = job.results[l]; let s = "", acts = "";
+    if (L.state === "done") {
+      const notes = [];
+      if (L.shrunk) notes.push(T("shrunk", {n: L.shrunk}));
+      if (L.overflow) notes.push(T("overflow", {n: L.overflow}));
+      if (L.untranslated) notes.push(T("untr", {n: L.untranslated}));
+      s = esc(T("boxes", {n: L.boxes})) + (notes.length ? ` <span class="badge warn">${esc(notes.join(" · "))}</span>` : ` <span class="badge ok">${esc(T("all_fit"))}</span>`);
+      acts = `<a class="btn btn-light" href="/api/tr/job/${job.id}/${l}.pdf" target="_blank">${esc(T("view"))}</a>
+              <a class="btn btn-primary" href="/api/tr/job/${job.id}/${l}.pdf?download=1">${esc(T("download"))}</a>
+              <button class="btn btn-light edit" data-j="${job.id}" data-l="${l}">${esc(T("fix"))}</button>`;
+    } else if (L.state === "running") { s = `<span class="spinner mini"></span> ${esc(T("working"))} ${esc(L.progress || "")}`; }
+    else if (L.state === "waiting") { s = esc(T("st_waiting")); }
+    else { s = esc(T("not_made")); }
+    h += `<div class="row"><div class="lc">${CODE[l]}</div><div class="info"><div class="t">${esc(LN(l))}</div><div class="s">${s}</div></div><div class="acts">${acts}</div></div>`;
+  }
+  $("#rows").innerHTML = h;
+  bindRowButtons($("#rows"));
+  const ok = document.querySelector(".okey"); if (ok) ok.onclick = e => { e.preventDefault(); openSettings(); };
+}
+
+function bindRowButtons(root){
+  root.querySelectorAll(".edit").forEach(b => b.onclick = async () => {
+    const w = window.open("about:blank", "_blank");
+    b.disabled = true; const old = b.textContent; b.textContent = T("opening");
+    try {
+      const {ok, j} = await post(`/api/tr/job/${b.dataset.j}/${b.dataset.l}/edit`);
+      if (ok) { if (w) w.location = j.url; else location.href = j.url; }
+      else { if (w) w.close(); toast(I18N.err(j)); }
+    } catch (e) { if (w) w.close(); toast(T("e_offline")); }
+    b.disabled = false; b.textContent = old;
+  });
+}
+
+async function loadPast(){
+  const jobs = (await api("/api/tr/jobs")).j.filter(j => ["done", "error", "running", "waiting"].includes(j.state));
+  $("#pastBox").style.display = jobs.length ? "" : "none";
+  $("#past").innerHTML = jobs.map(j => {
+    const when = new Date(j.created * 1000).toLocaleString();
+    const links = j.langs.filter(l => j.results[l].state === "done").map(l =>
+      `<a class="btn btn-light" href="/api/tr/job/${j.id}/${l}.pdf?download=1" title="${esc(T("download"))}: ${esc(LN(l))}">${CODE[l]}</a>
+       <button class="btn btn-light edit" data-j="${j.id}" data-l="${l}" title="${esc(T("fix"))}: ${esc(LN(l))}">✎</button>`).join("");
+    const eng = j.engine === "ai" ? T("engine_ai") : T("engine_free");
+    const st = j.state === "running" || j.state === "waiting" ? T("working") : j.state === "error" ? I18N.err({code: j.error_code, error: j.error}) : "";
+    return `<div class="row"><div class="info"><div class="nm">${esc(j.name)}</div><div class="s">${esc(when)} · ${esc(eng)} ${esc(st)}</div></div>
+      <div class="acts">${links}<button class="btn btn-danger del" data-j="${j.id}" title="${esc(T("del"))}">✕</button></div></div>`;
+  }).join("");
+  bindRowButtons($("#past"));
+  $("#past").querySelectorAll(".del").forEach(b => b.onclick = async () => {
+    await api("/api/tr/job/" + b.dataset.j, {method: "DELETE"}); loadPast();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  buildSource();
+  loadSettings();
+  loadPast();
+});
+</script>
+</body></html>

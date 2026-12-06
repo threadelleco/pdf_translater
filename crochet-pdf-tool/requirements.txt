@@ -1,0 +1,7 @@
+pymupdf>=1.24
+flask
+pillow
+fonttools
+# optional
+rapidocr-onnxruntime   # find text inside pictures
+anthropic              # translation (Start Translator.bat installs it)

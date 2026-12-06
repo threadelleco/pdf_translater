@@ -1,0 +1,8 @@
+pymupdf>=1.24
+flask>=3.0
+pillow
+fonttools
+waitress
+anthropic>=2.0
+# free translation (Argos Translate, runs on the server; needs about 3 GB disk)
+argostranslate>=1.11

@@ -1,0 +1,46 @@
+:root{
+  --brand1:#7c3aed; --brand2:#db2777; --brand:#7c3aed;
+  --grad:linear-gradient(120deg,#7c3aed 0%,#a855f7 45%,#db2777 100%);
+  --ink:#1f1b2e; --muted:#6b6880; --line:#e7e5ef; --soft:#f5f3fb; --canvas:#ebeaf2;
+  --sel:#8b5cf6; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444;
+  --r:12px; --shadow:0 1px 2px rgba(20,10,50,.06),0 8px 24px rgba(20,10,50,.08);
+}
+*{box-sizing:border-box}
+@font-face{font-family:"UI";src:url(/static/ui-fonts/Nunito-Regular.ttf) format("truetype");font-weight:400 600;font-display:swap}
+@font-face{font-family:"UI";src:url(/static/ui-fonts/Nunito-Bold.ttf) format("truetype");font-weight:700 900;font-display:swap}
+@font-face{font-family:"UIUrdu";src:url(/static/ui-fonts/NotoNastaliqUrdu.ttf) format("truetype");font-display:swap}
+html,body{margin:0;height:100%;font-family:"UI","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px}
+html.ui-ur body,html.ui-ur button,html.ui-ur input,html.ui-ur select{font-family:"UIUrdu","UI","Segoe UI",sans-serif}
+html.ui-ur body{line-height:2}
+html.ui-ur h1,html.ui-ur h2,html.ui-ur h3{line-height:2;letter-spacing:0!important}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;font-weight:600;font-size:14px;transition:.15s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.35)}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.24)}
+.btn-light{background:var(--soft);color:var(--ink)}
+.btn-light:hover{background:#ece8f8}
+.btn-danger{background:#fee2e2;color:#b91c1c}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.2px;font-size:17px;color:#fff;text-decoration:none}
+.logo .mark{width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.logo .mark svg{width:22px;height:22px}
+.spinner{width:42px;height:42px;border-radius:50%;border:4px solid #e9e3fb;border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#1f1b2e;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:999;pointer-events:none;box-shadow:var(--shadow);max-width:80vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-bg{position:fixed;inset:0;background:rgba(25,15,50,.45);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:900}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:18px;padding:28px;width:min(480px,92vw);box-shadow:0 30px 80px rgba(20,10,50,.35)}
+.modal h3{margin:0 0 8px;font-size:20px}
+.modal p{margin:0 0 14px;color:var(--muted);line-height:1.5;font-size:14px}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+
+/* small bar: website language + log out (on every page) */
+.userbar{display:flex;align-items:center;gap:10px}
+.langpick{height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;padding:0 10px;font-weight:600;cursor:pointer}
+.langpick option{color:#1f1b2e}
+.light .langpick{border-color:var(--line);background:#fff;color:var(--ink)}
+a.btn{text-decoration:none}

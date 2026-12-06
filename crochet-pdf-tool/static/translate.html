@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Crochet PDF Translator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/studio.css">
+<style>
+body{background:#faf9fe}
+header{background:var(--grad);color:#fff;padding:18px 40px 110px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.08)}
+.top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.hero{text-align:center;margin-top:40px;position:relative;z-index:1}
+.hero h1{font-size:38px;margin:0 0 10px;letter-spacing:-.8px}
+.hero p{margin:0;opacity:.9;font-size:17px}
+main{max-width:860px;margin:-70px auto 60px;padding:0 24px;position:relative;z-index:2}
+.panel{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:30px 34px;margin-bottom:22px}
+.step{display:flex;gap:14px;align-items:flex-start;margin-bottom:26px}
+.step:last-child{margin-bottom:0}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:#f1ebff;color:var(--brand);font-weight:800;display:grid;place-items:center}
+.step .body{flex:1;min-width:0}
+.step h2{margin:4px 0 12px;font-size:18px}
+.drop{border:2px dashed #d9cff7;border-radius:16px;padding:22px;text-align:center;cursor:pointer;transition:.2s;color:var(--muted)}
+.drop.over{border-color:var(--brand);background:#f7f3ff}
+.drop.has{border-style:solid;border-color:#c4b5fd;background:#faf8ff;color:var(--ink);font-weight:600}
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:640px){.langs{grid-template-columns:repeat(2,1fr)}}
+.lang{border:2px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;user-select:none;transition:.15s;position:relative}
+.lang .code{font-size:22px;font-weight:800;color:#c4b5fd}
+.lang .nm{font-weight:600;margin-top:2px}
+.lang .nat{font-size:12px;color:var(--muted)}
+.lang.on{border-color:var(--brand);background:#f7f3ff}
+.lang.on .code{color:var(--brand)}
+.lang.on:after{content:"✓";position:absolute;top:6px;right:9px;color:var(--brand);font-weight:800}
+a.btn{text-decoration:none}
+.go{height:52px;padding:0 34px;font-size:17px}
+.go[disabled]{opacity:.5;pointer-events:none}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+.msg{border-radius:14px;padding:14px 18px;margin-top:14px;font-size:14px;line-height:1.5;display:none}
+.msg.show{display:block}
+.msg.bad{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.msg.info{background:#f5f3ff;color:#4c1d95;border:1px solid #ddd6fe}
+.msg.good{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.res h3{margin:0 0 4px;font-size:18px}
+.res .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row .lc{width:44px;height:44px;border-radius:12px;background:#f1ebff;color:var(--brand);font-weight:800;display:grid;place-items:center;flex:none}
+.row .info{flex:1;min-width:180px}
+.row .t{font-weight:600}
+.row .s{font-size:13px;color:var(--muted);margin-top:2px}
+.row .acts{display:flex;gap:8px;flex-wrap:wrap}
+.mini{width:18px;height:18px;border-width:3px}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;margin-left:6px;font-weight:600}
+.badge.ok{background:#d1fae5;color:#065f46}
+.badge.warn{background:#fef3c7;color:#92400e}
+.past .row{cursor:default}
+.past .nm{font-weight:600}
+.keybox{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-family:Consolas,monospace;font-size:14px}
+ol.how{margin:0 0 14px;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.7}
+ol.how a{color:var(--brand)}
+.keyline{display:flex;align-items:center;gap:8px;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bad)}
+.dot.ok{background:var(--ok)}
+details{margin-top:8px;font-size:13px;color:var(--muted)}
+details li{margin:3px 0}
+</style></head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="/"><span class="mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#a855f7"/><path d="M5 9c4 1 9 1 14 0M4 13c5 2 11 2 16 0M8 4c-1 5 0 12 4 17M15 3.6c1 5 1 11-1 17" stroke="#fff" stroke-width="1.4" fill="none"/></svg></span>Crochet PDF Translator</a>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="keyline" id="keyline"><span class="dot" id="keydot"></span><span id="keytxt">Checking key...</span></span>
+      <button class="btn btn-ghost" id="openSettings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+    </div>
+  </div>
+  <div class="hero"><h1>Translate a pattern PDF</h1>
+    <p>Choose a PDF, tick the languages, press one button. You get one PDF for each language.</p></div>
+</header>
+<main>
+  <div class="panel">
+    <div class="step"><div class="num">1</div><div class="body">
+      <h2>Choose your pattern PDF</h2>
+      <div class="drop" id="drop">Drop the PDF here, or <b style="color:var(--brand)">click to choose</b></div>
+      <input type="file" id="file" accept=".pdf,application/pdf" hidden>
+    </div></div>
+    <div class="step"><div class="num">2</div><div class="body">
+      <h2>Tick the languages</h2>
+      <div class="langs" id="langs">
+        <div class="lang on" data-l="fr"><div class="code">FR</div><div class="nm">French</div><div class="nat">Français</div></div>
+        <div class="lang on" data-l="es"><div class="code">ES</div><div class="nm">Spanish</div><div class="nat">Español</div></div>
+        <div class="lang on" data-l="de"><div class="code">DE</div><div class="nm">German</div><div class="nat">Deutsch</div></div>
+        <div class="lang on" data-l="it"><div class="code">IT</div><div class="nm">Italian</div><div class="nat">Italiano</div></div>
+      </div>
+    </div></div>
+    <div class="step"><div class="num">3</div><div class="body">
+      <button class="btn btn-primary go" id="go" disabled><svg class="i" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Translate</button>
+      <div class="hint">Crochet abbreviations (sc, inc, dec...) always use the fixed list for each language. Takes about 1-3 minutes per language.</div>
+      <div class="msg" id="msg"></div>
+    </div></div>
+  </div>
+
+  <div class="panel res" id="res" style="display:none">
+    <h3 id="resTitle">Translating...</h3>
+    <div class="sub" id="resSub"></div>
+    <div id="rows"></div>
+    <details><summary>What to check before selling</summary><ul>
+      <li>Open each PDF and read it once. "Fix in editor" opens it in the Crochet PDF Editor where you can change any word.</li>
+      <li>Text inside pictures (for example a title drawn as an image) is not translated. Change it in the editor.</li>
+      <li>"made smaller" means the translated text was longer, so the letters were made a little smaller to fit the same box.</li>
+      <li>Best: ask a crocheter who speaks the language to read it once.</li>
+    </ul></details>
+  </div>
+
+  <div class="panel past" id="pastBox" style="display:none">
+    <h3 style="margin:0 0 6px;font-size:18px">Earlier translations</h3>
+    <div id="past"></div>
+  </div>
+</main>
+
+<div class="modal-bg" id="settings"><div class="modal">
+  <h3>Settings: your Anthropic API key</h3>
+  <p>The translation is done by Claude through your own Anthropic account. The key stays only on this computer (in the file <b>api_key.txt</b> in the tool folder). Never send it to anyone in chat or email.</p>
+  <ol class="how">
+    <li>Open <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> and sign in (or create an account).</li>
+    <li>Add a little credit under <b>Billing</b> (a pattern costs only a few cents).</li>
+    <li>Click <b>Create Key</b>, copy it, and paste it below.</li>
+  </ol>
+  <input class="keybox" id="keyIn" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+  <div class="hint" id="keyNow"></div>
+  <div class="msg" id="keyMsg"></div>
+  <div class="row" style="border:0;justify-content:flex-end;padding-bottom:0">
+    <button class="btn btn-light" id="keyDel" style="margin-right:auto;display:none">Remove key</button>
+    <button class="btn btn-light" id="keyTest">Test key</button>
+    <button class="btn btn-light" id="keyClose">Close</button>
+    <button class="btn btn-primary" id="keySave">Save key</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+const NAMES = {fr:"French", es:"Spanish", de:"German", it:"Italian"};
+let file = null, settings = {}, poll = null;
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),3500)}
+function msg(el, cls, html){el.className="msg show "+cls;el.innerHTML=html}
+function hide(el){el.className="msg"}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function langs(){return [...document.querySelectorAll(".lang.on")].map(e=>e.dataset.l)}
+function ready(){ $("#go").disabled = !(file && langs().length) }
+
+// ---- step 1 / 2
+const drop=$("#drop");
+drop.onclick=()=>$("#file").click();
+$("#file").onchange=e=>setFile(e.target.files[0]);
+drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};
+drop.ondragleave=()=>drop.classList.remove("over");
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");setFile(e.dataTransfer.files[0])};
+function setFile(f){
+  if(!f) return;
+  if(!f.name.toLowerCase().endsWith(".pdf")){toast("Please choose a PDF file.");return}
+  file=f; drop.classList.add("has"); drop.textContent="📄 "+f.name+"   (click to change)"; ready();
+}
+document.querySelectorAll(".lang").forEach(e=>e.onclick=()=>{e.classList.toggle("on");ready()});
+
+// ---- settings
+async function loadSettings(){
+  settings = await (await fetch("/api/settings")).json();
+  $("#keydot").classList.toggle("ok", settings.has_key);
+  $("#keytxt").textContent = settings.test_mode ? "Test mode (no real translation)" : settings.has_key ? "API key saved" : "No API key yet";
+  $("#keyNow").textContent = settings.key ? "Saved key: "+settings.key+(settings.from_env?" (from Windows settings)":"") : "No key saved yet.";
+  $("#keyDel").style.display = settings.key && !settings.from_env ? "" : "none";
+}
+function openSettings(){hide($("#keyMsg"));$("#keyIn").value="";$("#settings").classList.add("show");setTimeout(()=>$("#keyIn").focus(),50)}
+$("#openSettings").onclick=openSettings;
+$("#keyClose").onclick=()=>$("#settings").classList.remove("show");
+$("#keySave").onclick=async()=>{
+  const k=$("#keyIn").value.trim();
+  if(!k){msg($("#keyMsg"),"bad","Paste your key in the box first.");return}
+  const r=await fetch("/api/settings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k})});
+  const j=await r.json();
+  if(!r.ok){msg($("#keyMsg"),"bad",esc(j.error));return}
+  $("#keyIn").value=""; await loadSettings(); msg($("#keyMsg"),"good","Saved. Checking it with Anthropic..."); testKey();
+};
+$("#keyDel").onclick=async()=>{
+  await fetch("/api/settings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:""})});
+  await loadSettings(); msg($("#keyMsg"),"info","The key was removed from this computer.");
+};
+async function testKey(){
+  const j=await (await fetch("/api/settings/test",{method:"POST"})).json();
+  if(j.ok) msg($("#keyMsg"),"good","✓ The key works. You can close this and translate.");
+  else msg($("#keyMsg"),"bad",esc(j.error));
+}
+$("#keyTest").onclick=()=>{msg($("#keyMsg"),"info","Checking...");testKey()};
+
+// ---- step 3
+$("#go").onclick=async()=>{
+  hide($("#msg"));
+  if(!settings.has_key){
+    msg($("#msg"),"bad","To translate, the tool needs your Anthropic API key first. <a href='#' id='k2'>Open Settings</a> and paste it there (takes 2 minutes, only once).");
+    $("#k2").onclick=e=>{e.preventDefault();openSettings()}; return;
+  }
+  $("#go").disabled=true;
+  const fd=new FormData(); fd.append("file",file); fd.append("langs",langs().join(","));
+  let r, j;
+  try{ r=await fetch("/api/translate",{method:"POST",body:fd}); j=await r.json(); }
+  catch(e){ msg($("#msg"),"bad","The tool is not running. Double-click “Start Translator” again."); ready(); return; }
+  if(!r.ok){
+    if(j.error==="nokey"){ await loadSettings(); $("#go").click(); }
+    else msg($("#msg"),"bad",esc(j.error));
+    ready(); return;
+  }
+  watch(j.id);
+};
+
+function watch(id){
+  clearInterval(poll);
+  $("#res").style.display="";
+  const tick=async()=>{
+    let job;
+    try{ job=await (await fetch("/api/job/"+id)).json(); }catch(e){ return; }
+    show(job);
+    if(job.state==="done"||job.state==="error"){clearInterval(poll); ready(); loadPast();}
+  };
+  tick(); poll=setInterval(tick,1500);
+  $("#res").scrollIntoView({behavior:"smooth"});
+}
+
+function show(job){
+  const done=job.state==="done", err=job.state==="error";
+  $("#resTitle").textContent = done ? "Ready: "+job.name : err ? "Stopped: "+job.name : "Translating "+job.name+"...";
+  $("#resSub").textContent = done ? "Download each PDF, or open it in the editor to fix anything." : err ? "" : job.step;
+  let h="";
+  if(err) h+=`<div class="msg show bad" style="margin:0 0 10px">${esc(job.error)}${/key/i.test(job.error)?" <a href='#' class='okey'>Open Settings</a>":""}</div>`;
+  for(const l of job.langs){
+    const L=job.results[l]; let s="", acts="";
+    if(L.state==="done"){
+      const notes=[];
+      if(L.shrunk) notes.push(L.shrunk+" made smaller to fit");
+      if(L.overflow) notes.push(L.overflow+" too long, check");
+      if(L.untranslated) notes.push(L.untranslated+" left in English, check");
+      s=`${L.boxes} text boxes translated`+(notes.length?` <span class="badge warn">${notes.join(" · ")}</span>`:` <span class="badge ok">all fit</span>`);
+      acts=`<a class="btn btn-light" href="/api/job/${job.id}/${l}.pdf" target="_blank">View</a>
+            <a class="btn btn-primary" href="/api/job/${job.id}/${l}.pdf?download=1">Download</a>
+            <button class="btn btn-light edit" data-j="${job.id}" data-l="${l}">Fix in editor</button>`;
+    } else if(L.state==="running"){ s=`<span class="spinner mini" style="display:inline-block;vertical-align:middle"></span> Working... ${esc(L.progress||"")}`; }
+    else if(L.state==="waiting"){ s="Waiting..."; }
+    else { s="Not made"; }
+    h+=`<div class="row"><div class="lc">${l.toUpperCase()}</div><div class="info"><div class="t">${NAMES[l]}</div><div class="s">${s}</div></div><div class="acts">${acts}</div></div>`;
+  }
+  $("#rows").innerHTML=h;
+  bindRowButtons($("#rows"));
+  const ok=document.querySelector(".okey"); if(ok) ok.onclick=e=>{e.preventDefault();openSettings()};
+}
+
+function bindRowButtons(root){
+  root.querySelectorAll(".edit").forEach(b=>b.onclick=async()=>{
+    const w=window.open("about:blank","_blank");
+    b.disabled=true; const old=b.textContent; b.textContent="Opening...";
+    try{
+      const r=await fetch(`/api/job/${b.dataset.j}/${b.dataset.l}/edit`,{method:"POST"}); const j=await r.json();
+      if(r.ok){ if(w) w.location=j.url; else location.href=j.url; }
+      else { if(w) w.close(); toast(j.error); }
+    }catch(e){ if(w) w.close(); toast("The tool is not running."); }
+    b.disabled=false; b.textContent=old;
+  });
+}
+
+async function loadPast(){
+  const jobs=(await (await fetch("/api/jobs")).json()).filter(j=>j.state==="done"||j.state==="error"||j.state==="running");
+  $("#pastBox").style.display=jobs.length?"":"none";
+  $("#past").innerHTML=jobs.map(j=>{
+    const when=new Date(j.created*1000).toLocaleString();
+    const links=j.langs.filter(l=>j.results[l].state==="done").map(l=>
+      `<a class="btn btn-light" href="/api/job/${j.id}/${l}.pdf?download=1" title="Download ${NAMES[l]}">${l.toUpperCase()}</a>
+       <button class="btn btn-light edit" data-j="${j.id}" data-l="${l}" title="Fix ${NAMES[l]} in editor">✎</button>`).join("");
+    const st=j.state==="running"?"still working...":j.state==="error"?"stopped: "+esc(j.error).slice(0,80):"";
+    return `<div class="row"><div class="info"><div class="nm">${esc(j.name)}</div><div class="s">${when} ${st}</div></div>
+      <div class="acts">${links}<button class="btn btn-danger del" data-j="${j.id}" title="Delete">✕</button></div></div>`;
+  }).join("");
+  bindRowButtons($("#past"));
+  $("#past").querySelectorAll(".del").forEach(b=>b.onclick=async()=>{
+    await fetch("/api/job/"+b.dataset.j,{method:"DELETE"}); loadPast();
+  });
+}
+
+loadSettings().then(()=>{ if(!settings.has_key) msg($("#msg"),"info","First time? Open <a href='#' id='k1'>Settings</a> and paste your Anthropic API key once. Then choose a PDF and press Translate.");
+  const k=$("#k1"); if(k) k.onclick=e=>{e.preventDefault();openSettings()}; });
+loadPast();
+</script>
+</body></html>
